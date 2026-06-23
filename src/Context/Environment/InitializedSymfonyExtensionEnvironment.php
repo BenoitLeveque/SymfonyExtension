@@ -15,6 +15,7 @@ namespace FriendsOfBehat\SymfonyExtension\Context\Environment;
 
 use Behat\Behat\Context\Context;
 use Behat\Behat\Context\Exception\ContextNotFoundException;
+use Behat\Behat\Context\LateBoundContextMethodCallable;
 use Behat\Testwork\Call\Callee;
 use Behat\Testwork\Suite\Suite;
 use FriendsOfBehat\SymfonyExtension\Context\Environment\Handler\ContextServiceEnvironmentHandler;
@@ -53,6 +54,13 @@ final class InitializedSymfonyExtensionEnvironment implements SymfonyExtensionEn
     public function bindCallee(Callee $callee): callable
     {
         $callable = $callee->getCallable();
+
+        // Behat 4 represents instance-method step/hook callees as LateBoundContextMethodCallable
+        // objects (rather than [class, method] arrays); they must be bound to the current context
+        // instance, mirroring Behat\Behat\Context\Environment\InitializedContextEnvironment::bindCallee().
+        if ($callable instanceof LateBoundContextMethodCallable) {
+            return $callable->bindTo($this->getContext($callable->contextClass));
+        }
 
         if (is_array($callable) && $callee->isAnInstanceMethod()) {
             return [$this->getContext($callable[0]), $callable[1]];
