@@ -8,6 +8,9 @@ use Behat\Mink\Driver\BrowserKitDriver;
 use Symfony\Component\BrowserKit\AbstractBrowser;
 use Symfony\Component\HttpKernel\KernelInterface;
 
+/**
+ * @psalm-suppress MissingTemplateParam BrowserKitDriver template params vary across Mink versions
+ */
 final class SymfonyDriver extends BrowserKitDriver
 {
     /** @var KernelInterface */

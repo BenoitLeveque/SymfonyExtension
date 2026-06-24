@@ -58,6 +58,7 @@ final class InitializedSymfonyExtensionEnvironment implements SymfonyExtensionEn
         // Behat 4 represents instance-method step/hook callees as LateBoundContextMethodCallable
         // objects (rather than [class, method] arrays); they must be bound to the current context
         // instance, mirroring Behat\Behat\Context\Environment\InitializedContextEnvironment::bindCallee().
+        /** @psalm-suppress UndefinedClass Behat 4.x-only class; present at runtime under behat ^4.0 */
         if ($callable instanceof LateBoundContextMethodCallable) {
             return $callable->bindTo($this->getContext($callable->contextClass));
         }
